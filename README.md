@@ -1,27 +1,20 @@
 # TABU — The Ultimate Party Game
 
-Ein lokales, responsives Tabu-Partyspiel mit HTML, CSS und Vanilla JavaScript.
+Responsives lokales Tabu-Spiel mit HTML, CSS und Vanilla JavaScript.
 
 ## Starten
-Einfach `index.html` im Browser öffnen. Es werden keine Build-Tools oder Server benötigt. Google Fonts sind optional; bei fehlender Internetverbindung greifen Systemschriften.
+`index.html` direkt im Browser öffnen. Keine Build-Tools oder Frameworks erforderlich.
 
 ## Projektstruktur
-- `index.html` — App-Struktur und Ansichten
-- `styles.css` — responsives Dark-Game-Design, Animationen
-- `cards.js` — 50 vorbereitete Karten
-- `app.js` — Spielzustand, Rundenlogik, Timer, Statistik, Editor und Persistenz
+- `index.html` — App-Struktur
+- `styles.css` — Dark-Game-Design
+- `cards.js` — 50 Standardkarten
+- `app.js` — bestehende App-Oberfläche und Spielablauf
+- `v2-engine.js` — isolierte TABU-2.0-Regel-Engine
+- `tests.html` — browserbasierter Smoke-Test der Regel-Engine
 
-## Enthalten
-- 7 Modi: Classic, Chaos, Speed, Hardcore, Reverse, Duel und Kids & Family
-- 50 offline verfügbare Karten mit Kategorie, Schwierigkeit und fünf Tabuwörtern
-- 2–6 Teams, Farben, Teamnamen, Zeitlimit, Zielpunkte, Skip-Limit und Kategorienfilter
-- Timer, Punkte, Tabuverstöße, Skip, Streaks, Power-ups und Chaos-Events
-- Lokale Statistiken, Achievements und Wiederaufnahme einer Partie
-- Eigener Karteneditor sowie JSON-Import/-Export
-- Tastatursteuerung: ← Tabu, ↓ Skip, → Richtig, Leertaste Pause
+## Engine-Upgrade
+Die Engine enthält sieben Modusprofile, 15 zeitlich begrenzte Events, sechs Power-ups, tokenbasierte Event-Beendigung, pausierbare Zeitlogik, Spielstand-Serialisierung, Reverse-Kartenansicht und Duellwertung. Sie ist getrennt von der bestehenden UI gehalten, damit vorhandene Spielstände und Standardkarten unangetastet bleiben.
 
-## Daten
-Einstellungen, eigene Karten, Statistiken und aktiver Spielstand werden im LocalStorage des Browsers gespeichert.
-
-## Lizenz
-Private Partyspiel-Implementierung. Karteninhalte sind eigens für dieses Projekt formuliert.
+## Tests
+`tests.html` im Browser öffnen. Die integrierten Smoke-Tests prüfen Modusregeln, Punkte, Schutzschild, Pause/Wiederherstellung, Event-Timeout-Tokens und Family-Regeln.
