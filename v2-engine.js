@@ -98,7 +98,7 @@ s.roundCorrect=s.roundTaboo=s.roundSkipped=0;s.roundSummaryRecorded=false;s.left
 }
 function revealWord(s,kind='reverse'){if(kind==='blind'&&s.activeEvent?.id==='blind-card'){s.blindRevealed=!s.blindRevealed;return s.blindRevealed}if(kind==='reverse'&&s.mode==='reverse'){s.reverseRevealed=!s.reverseRevealed;return s.reverseRevealed}return false}
 function wordVisible(s){if(s.mode==='reverse'&&!s.reverseRevealed)return false;if(s.activeEvent?.id==='blind-card'&&!s.blindRevealed)return false;return true}
-function cardView(s){return s.card?{word:wordVisible(s)?s.card.word:'???',category:s.card.category,taboo:s.card.taboo,difficulty:s.card.difficulty,hint:s.peekText||s.card.hint||'',mystery:!!s.card.mystery}:null}
+function cardView(s){return s.card?{word:wordVisible(s)?s.card.word:'???',category:s.card.category,taboo:s.card.taboo,difficulty:s.card.difficulty,hint:s.peekText||'',mystery:!!s.card.mystery}:null}
 function duelResult(a,b){if(!a||!b)return null;const diff=a.correct-b.correct;return {winner:diff>0?'a':diff<0?'b':'draw',a,b,difference:Math.abs(diff)}}
 function achievements(s){return ACHIEVEMENTS.filter(([, ,test])=>test(s.stats)).map(([id,name])=>({id,name}))}
 function serialize(s){return JSON.stringify({...s,running:false,paused:true,activeEvent:s.activeEvent?{...s.activeEvent,remaining:s.activeEvent.remaining}:null})}
