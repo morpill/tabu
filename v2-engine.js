@@ -71,7 +71,6 @@ return {ok:true};
 function beginEvent(s,id,rng=Math.random){
 if(!s.running||s.ended||s.activeEvent)return false;const e=EVENTS.find(x=>x.id===id);if(!e)return false;
 s.activeEvent={...e,token:++s.eventSerial,remaining:e.duration};s.eventCount++;
-if(id==='double-trouble')s.doubleNext=true;
 if(id==='golden-card')s.goldenNext=true;
 if(id==='time-warp')s.left=clamp(s.left+(rng()<.5?-10:10),1,s.duration+30);
 if(id==='category-switch')s.categoryNext=s.card?.category||null;
@@ -95,7 +94,7 @@ if(s.teams.some(t=>t.roundWins>=3)){const w=s.teams[0].roundWins>s.teams[1].roun
 s.round++;
 } 
 }else{s.teamIndex=(s.teamIndex+1)%s.teams.length;if(s.teamIndex===0)s.round++}
-s.roundCorrect=s.roundTaboo=s.roundSkipped=0;s.left=s.duration;s.streak=0;s.previousSkipped=null;s.doubleNext=false;s.shield=false;s.freezeMs=0;s.goldenNext=false;s.blindRevealed=false;s.reverseRevealed=false;s.peekText='';draw(s);return {ok:true};
+s.roundCorrect=s.roundTaboo=s.roundSkipped=0;s.roundSummaryRecorded=false;s.left=s.duration;s.streak=0;s.previousSkipped=null;s.doubleNext=false;s.shield=false;s.freezeMs=0;s.goldenNext=false;s.blindRevealed=false;s.reverseRevealed=false;s.peekText='';draw(s);return {ok:true};
 }
 function revealWord(s,kind='reverse'){if(kind==='blind'&&s.activeEvent?.id==='blind-card'){s.blindRevealed=!s.blindRevealed;return s.blindRevealed}if(kind==='reverse'&&s.mode==='reverse'){s.reverseRevealed=!s.reverseRevealed;return s.reverseRevealed}return false}
 function wordVisible(s){if(s.mode==='reverse'&&!s.reverseRevealed)return false;if(s.activeEvent?.id==='blind-card'&&!s.blindRevealed)return false;return true}
@@ -107,7 +106,7 @@ function restore(raw){
 const s=typeof raw==='string'?JSON.parse(raw):clone(raw);
 if(!s||![2,3].includes(s.version)||!MODES.includes(s.mode)||!Array.isArray(s.teams)||s.teams.length<2||s.teams.length>6||!Array.isArray(s.cards)||s.cards.length<2||!s.teams.every(t=>t&&typeof t.name==='string'&&Number.isFinite(t.score))||!Number.isFinite(s.left)||!Number.isFinite(s.duration)||!Number.isInteger(s.teamIndex)||s.teamIndex<0||s.teamIndex>=s.teams.length||!s.card||!validateCard(s.card))throw Error('Ungültiger Spielstand');
 if(s.version===2){s.version=3;s.activeEvent=null;s.freezeMs=0;s.eventSerial=0;s.goldenNext=false;s.categoryNext=null;s.gameTaboo=s.gameTaboo||0;s.gameSkipped=s.gameSkipped||0;s.stats={...freshStats(),...(s.stats||{})}}
-s.running=false;s.paused=true;s.roundEnded=false;s.activeEvent=s.activeEvent&&EVENTS.some(e=>e.id===s.activeEvent.id)?s.activeEvent:null;s.stats={...freshStats(),...(s.stats||{}),modeWins:{...(s.stats?.modeWins||{})},modesPlayed:[...(s.stats?.modesPlayed||[])]};s.teams.forEach(t=>{t.powerups={peek:1,double:1,second:1,freeze:1,shield:1,skip:1,...(t.powerups||{})};t.usedPowerups=Array.isArray(t.usedPowerups)?t.usedPowerups:[]});return s;
+s.running=false;s.paused=true;s.roundEnded=!!s.roundEnded;s.activeEvent=s.activeEvent&&EVENTS.some(e=>e.id===s.activeEvent.id)?s.activeEvent:null;s.stats={...freshStats(),...(s.stats||{}),modeWins:{...(s.stats?.modeWins||{})},modesPlayed:[...(s.stats?.modesPlayed||[])]};s.teams.forEach(t=>{t.powerups={peek:1,double:1,second:1,freeze:1,shield:1,skip:1,...(t.powerups||{})};t.usedPowerups=Array.isArray(t.usedPowerups)?t.usedPowerups:[]});return s;
 }
 function selfTest(){
 let checks=0;const assert=(x,m)=>{if(!x)throw Error(m);checks++};
