@@ -10,6 +10,7 @@ Responsives, lokal spielbares Tabu-Spiel mit HTML, CSS und Vanilla JavaScript. K
 - **Teams:** 2 bis 6 Teams, eigene Namen/Farben und optionale Spielernamen.
 - **Spielregeln:** konfigurierbare Rundenzeit, Zielpunktzahl, Skip-Limit, Schwierigkeitsgrad und Kategorien.
 - **Power-ups:** Peek, Double, Second Chance, Freeze, Shield und Extra Skip.
+- **Überraschungskarten:** seltene Mystery-Karten mit Bonuspunkten.
 - **Chaos-Events:** 15 Eventtypen, darunter Whisper Mode, No E, Reverse Explanation, Double Trouble, Sudden Death, Blind Card, Time Warp, Category Switch, Mime Time, One Word, Rhyme Time, Left Hand, Fast Lane, Silent Round und Golden Card.
 - **Kartenstudio:** Karten anlegen, bearbeiten, duplizieren, löschen, durchsuchen sowie JSON importieren/exportieren. Importdaten werden geprüft.
 - **Fortsetzen:** laufende Partie wird lokal gespeichert und kann nach einem Neuladen fortgesetzt werden.
