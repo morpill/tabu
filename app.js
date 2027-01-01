@@ -90,6 +90,6 @@ document.addEventListener('fullscreenchange',()=>{fs.textContent=document.fullsc
 const observer=new MutationObserver(()=>{const active=!!state.session?.activeEvent;violation.hidden=!active;violation.disabled=!state.session?.running});
 observer.observe($('#eventToast'),{childList:true,characterData:true,subtree:true});
 window.addEventListener('pagehide',()=>{if(state.session&&!state.session.ended)persist()});
-if(new URLSearchParams(location.search).has('test'))window.__TABU_TEST__={session:()=>state.session,act,forceRoundEnd:()=>{const s=state.session;s.running=false;s.roundEnded=true;onRoundEnd()},resumeSaved,renderStats,importCards};
+if(new URLSearchParams(location.search).has('test'))window.__TABU_TEST__={session:()=>state.session,act,forceRoundEnd:()=>{const s=state.session;s.running=false;s.roundEnded=true;onRoundEnd()},resumeSaved,renderStats,importCards,exportData:()=>JSON.stringify({version:2,cards:state.custom}),getStats:()=>({...state.stats}),getCustom:()=>state.custom.map(x=>({...x}))};
 renderSetup();renderStats();renderCustom();
 })();
