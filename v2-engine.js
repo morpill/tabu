@@ -91,7 +91,7 @@ if(finishedTeam===0){s.teamIndex=1}else{
 const a=s.duelRoundResults[s.duelRoundResults.length-2],b=s.duelRoundResults[s.duelRoundResults.length-1];
 const aw=a.correct-b.correct;const winner=aw>0?0:aw<0?1:null;if(winner!==null){s.teams[winner].roundWins++;s.duelWins++}
 if(s.teams.some(t=>t.roundWins>=3)){const w=s.teams[0].roundWins>s.teams[1].roundWins?0:1;finish(s,s.teams[w]);return {ok:true,winner:s.teams[w]}}
-s.round++;
+s.teamIndex=0;s.round++;
 } 
 }else{s.teamIndex=(s.teamIndex+1)%s.teams.length;if(s.teamIndex===0)s.round++}
 s.roundCorrect=s.roundTaboo=s.roundSkipped=0;s.roundSummaryRecorded=false;s.left=s.duration;s.streak=0;s.previousSkipped=null;s.doubleNext=false;s.shield=false;s.freezeMs=0;s.goldenNext=false;s.blindRevealed=false;s.reverseRevealed=false;s.peekText='';draw(s);return {ok:true};
@@ -118,7 +118,7 @@ for(const p of POWERUPS){let x=createSession({teams:[{},{}],cards});start(x);if(
 for(const e of EVENTS){let x=createSession({mode:'chaos',teams:[{},{}],cards});start(x);assert(beginEvent(x,e.id,()=>.6), 'event '+e.id);if(e.duration)tick(x,e.duration);else finishEvent(x,x.activeEvent.token);assert(!x.activeEvent,'event cleanup '+e.id)}
 let tm=createSession({teams:[{},{}],cards});start(tm);pause(tm);assert(!tick(tm,10000)&&tm.left===tm.duration,'pause timer');resume(tm);tick(tm,1000);assert(tm.left<tm.duration,'timer tick');
 let saved=restore(serialize(tm));assert(saved.paused&&!saved.running&&saved.left===tm.left,'restore');
-let d=createSession({mode:'duel',teams:[{},{}],cards});start(d);act(d,'correct');d.left=0;d.running=false;d.roundEnded=true;nextRound(d);assert(d.teamIndex===1,'duel switch');d.roundCorrect=2;d.running=false;d.roundEnded=true;nextRound(d);assert(d.teams[0].roundWins===0&&d.teams[1].roundWins===1,'duel scoring');let d2=createSession({mode:'duel',teams:[{},{}],cards,winScore:3});start(d2);for(let i=0;i<5;i++)act(d2,'correct');assert(!d2.ended,'duel uses round wins, not raw points');
+let d=createSession({mode:'duel',teams:[{},{}],cards});start(d);act(d,'correct');d.left=0;d.running=false;d.roundEnded=true;nextRound(d);assert(d.teamIndex===1,'duel switch');d.roundCorrect=2;d.running=false;d.roundEnded=true;nextRound(d);assert(d.teams[0].roundWins===0&&d.teams[1].roundWins===1&&d.teamIndex===0,'duel scoring and team rotation');let d2=createSession({mode:'duel',teams:[{},{}],cards,winScore:3});start(d2);for(let i=0;i<5;i++)act(d2,'correct');assert(!d2.ended,'duel uses round wins, not raw points');
 return {passed:checks,checks:['seven mode configurations','hardcore scoring','shield','skip and second chance','six power-ups','15 event lifecycles','timer and pause','save and restore','duel turn and round scoring']};
 }
 window.TabuV2={MODES,EVENTS,POWERUPS,ACHIEVEMENTS,createSession,start,draw,act,usePowerup,beginEvent,randomEvent,finishEvent,tick,pause,resume,nextRound,revealWord,wordVisible,cardView,duelResult,achievements,serialize,restore,selfTest,finish,validateCard};
