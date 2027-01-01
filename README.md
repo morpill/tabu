@@ -16,7 +16,7 @@ Danach `http://localhost:8000/` für das Spiel und `http://localhost:8000/tests.
 - **Chaos:** Classic mit zufälligen zeitlich begrenzten Events. Soziale Regeln werden durch die Gruppe kontrolliert; ein Event-Verstoß lässt sich über die Schaltfläche melden.
 - **Speed:** 30 Sekunden pro Runde und zusätzlicher Punkt für sehr schnelle Treffer.
 - **Hardcore:** 7 Tabuwörter und 2 Punkte für einen richtigen Begriff; Tabuverstöße kosten 2 Punkte.
-- **Reverse:** Der gesuchte Begriff ist zunächst verdeckt und kann von der erklärenden Person eingeblendet werden.
+- **Reverse:** Rollenwechsel: Das Team sieht den Begriff und erklärt ihn; eine Person rät mit abgewandtem Blick. Die Karte lässt sich zum Schutz vor Mitlesen verdecken und wieder einblenden.
 - **Duel:** Genau zwei Teams spielen abwechselnde, zeitgleiche Runden. Eine Runde gewinnt das Team mit mehr richtigen Begriffen; Gleichstand ist eine unentschiedene Runde. Das erste Team mit drei Rundensiegen gewinnt.
 - **Kids & Family:** Leichte Karten und 3 Tabuwörter.
 
